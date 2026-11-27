@@ -69,8 +69,6 @@ function Register() {
         return;
       }
 
-      const data = getValues();
-
       await API.post("/auth/send-otp", {
         name: data.name.trim(),
         email: data.email.trim().toLowerCase(),
@@ -306,10 +304,10 @@ function Register() {
                               const data=getValues();
 
                               await API.post("/auth/send-otp",{
-                                  name:data.name,
-                                  email:data.email,
-                                  password:data.password,
-                              });
+                                   name: data.name.trim(),
+                                    email: data.email.trim().toLowerCase(),
+                                    password: password,
+                                  });
 
                               toast.success("OTP Sent Again");
 
