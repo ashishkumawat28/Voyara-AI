@@ -20,16 +20,21 @@ const app = express();
 // Connect Database
 await connectDB();
 
+
 // Middleware
 app.use(
   cors({
     origin: [
-      "http://localhost:5173",
-      "https://voyaraai.vercel.app"
+      "https://voyaraai.vercel.app",
+      "https://voyaraai-ashishkumawat28s-projects.vercel.app",
+      "http://localhost:5173"
     ],
-    credentials: true
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
   })
 );
+
 
 app.use(express.json());
 
