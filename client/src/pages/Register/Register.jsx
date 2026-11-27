@@ -53,11 +53,30 @@ function Register() {
 
   const onSubmit = async (data) => {
     try {
+      // Validate password fields
+      if (!password || !confirmPassword) {
+        toast.error("Please enter and confirm your password");
+        return;
+      }
+
+      if (password.length < 6) {
+        toast.error("Password must be at least 6 characters");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        toast.error("Passwords do not match");
+        return;
+      }
+
+      const data = getValues();
+
       await API.post("/auth/send-otp", {
-        name: data.name,
-        email: data.email,
-        password: data.password,
+        name: data.name.trim(),
+        email: data.email.trim().toLowerCase(),
+        password: password,
       });
+
 
       toast.success("OTP sent successfully");
 
